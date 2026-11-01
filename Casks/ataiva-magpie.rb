@@ -33,8 +33,8 @@
 # name that clashes is the maker's name in front (`caffeine`, `domzilla-caffeine`). The tap's
 # cask_renames.json sends the old `ao/magpie/magpie` here, so installs made under it keep working.
 cask "ataiva-magpie" do
-  version "0.4.0"
-  sha256 "1ca7286d0f30f1106d9850f8fafac945d416225654b1714f937b2cf30dbe3684"
+  version "0.4.1"
+  sha256 "a99b19b979e3af4f1871c90f1d04541321636908d3dc72a6b40d0ee9dfbed35e"
 
   url "https://github.com/ao/homebrew-magpie/releases/download/v#{version}/Magpie.zip"
   name "Magpie"
