@@ -112,8 +112,9 @@ Magpie kept it in `~/Library/Application Support/dev.magpie.app`. Magpad copies 
 it starts with no other copy running, and keeps the old folder as it was, as a backup: the move
 never writes to it. If the move can't be made (the disk isn't APFS, there isn't room, a check of the
 copy fails, the old folder is or holds a symbolic link, or Magpad is running from the disk image),
-Magpad goes on using the old folder, writing to it as Magpie did, and tries again at its next launch. Once the history has moved, nothing you delete or erase in Magpad
-reaches the old copy; **Settings › Storage** shows where it is.
+Magpad goes on using the old folder, writing to it as Magpie did, and tries again at its next launch.
+Once the history has moved, nothing you delete or erase in Magpad reaches the old copy;
+**Settings › Storage** shows where it is.
 
 ## Uninstall
 
