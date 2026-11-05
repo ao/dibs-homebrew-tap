@@ -5,16 +5,16 @@
 #   brew tap ataiva/magpad https://github.com/ao/magpad-releases
 #   brew trust --tap ataiva/magpad && brew install --cask ataiva/magpad/magpad
 #
-# This file is the source. `scripts/release.sh` renders a copy with the release's version and
-# the SHA-256 of its Magpad.zip into the release artifacts; that copy is what gets committed to
-# Casks/magpad.rb in the tap repository (ao/magpad-releases, which is also where the releases are
-# published). The `sha256 :no_check` below is therefore never what a user installs.
+# `scripts/release.sh` renders this file with the release's version and the SHA-256 of its
+# Magpad.zip (the source, in the app repository, carries `sha256 :no_check`, which the render
+# replaces), and the rendered copy is what is committed to Casks/magpad.rb in the tap repository,
+# ao/magpad-releases, where the releases are also published. A user only ever installs that copy.
 #
-# Magpad (formerly Magpie, until 0.5.0) had the cask `ataiva-magpie` (Casks/ataiva-magpie.rb, kept
-# in this repository for the tap's history and no longer rendered). The tap was renamed
-# from ao/homebrew-magpie, not replaced, so an existing `ao/magpie` tap's remote redirects here;
-# the tap's cask_renames.json sends `ataiva-magpie` to `magpad`, so installs made under the old
-# token keep upgrading.
+# Magpad (formerly Magpie, until 0.5.0) had the cask `ataiva-magpie`, and before 2026-10-28
+# `magpie`. The tap was renamed from ao/homebrew-magpie, not replaced, so an existing `ao/magpie`
+# tap's remote redirects here, and its cask_renames.json sends both old tokens straight to `magpad`.
+# An install moves at a `brew update` (once the redirected tap is trusted again), at an install or
+# uninstall, or with `brew migrate --cask`; `brew upgrade` skips an auto_updates cask like this one.
 #
 # ── Quarantine, and why this cask removes it ─────────────────────────────────────────────────
 # Homebrew marks every cask download with com.apple.quarantine — unconditionally: in the
