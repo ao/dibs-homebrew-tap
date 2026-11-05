@@ -11,7 +11,7 @@ it does, and how to install it.
 
 This repository is where Magpad's releases are published, and it is also its Homebrew tap. It was
 `ao/homebrew-magpie`, renamed rather than replaced, so links to the old name still lead here.
-<!-- REL-TODO: the sentence about the source goes here. Whether the source is public at release, and under which repository name, is asked at publish time (master ledger ruling). 0.4.1's README said "The source is not public yet." -->
+Magpad's source is published, under the GNU General Public License, version 3 or later. <!-- REL-TODO: the public source repository's URL, chosen at publish; link it here before this README is pushed. -->
 
 **Never create a repository named `homebrew-magpie` (or `magpie`) under `ao` again.** GitHub
 redirects the old name here only until a repository takes it, and every Magpie from before 0.5.0
@@ -101,16 +101,18 @@ opened from a browser keeps the flag, which is why it needs Open Anyway.
 ## Your data
 
 [Privacy and terms](https://ataiva.com/products/magpad/privacy-and-terms/) has the details.
-<!-- REL-TODO: what Magpad sends, and when (Ask AI, sync), comes from S-PRIV's docs/privacy.md network list and S-FIRST's first-run defaults, neither merged yet. 0.4.1's sentence "Ask AI is off until you turn it on in Settings; until then nothing you copy is sent anywhere" is left out until int-050 shows it is still true. -->
+Magpad has no account and no server of its own, and sends no analytics or telemetry. It connects to
+the internet only for the calls that page lists, each with the switch that controls it; Settings ›
+Privacy says the same.
 
 Magpad keeps your history in `~/Library/Application Support/com.ataiva.magpad`, readable only by
 your user account.
 
 Magpie kept it in `~/Library/Application Support/dev.magpie.app`. Magpad copies it from there when
 it starts with no other copy running, and keeps the old folder as it was, as a backup: the move
-never writes to it. If the move can't be made (the disk isn't APFS, there isn't room, or Magpad is
-running from the disk image), Magpad goes on using the old folder, writing to it as Magpie did, and
-tries again at its next launch. Once the history has moved, nothing you delete or erase in Magpad
+never writes to it. If the move can't be made (the disk isn't APFS, there isn't room, a check of the
+copy fails, the old folder is or holds a symbolic link, or Magpad is running from the disk image),
+Magpad goes on using the old folder, writing to it as Magpie did, and tries again at its next launch. Once the history has moved, nothing you delete or erase in Magpad
 reaches the old copy; **Settings › Storage** shows where it is.
 
 ## Uninstall
