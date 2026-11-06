@@ -11,7 +11,8 @@ it does, and how to install it.
 
 This repository is where Magpad's releases are published, and it is also its Homebrew tap. It was
 `ao/homebrew-magpie`, renamed rather than replaced, so links to the old name still lead here.
-Magpad's source is published, under the GNU General Public License, version 3 or later. <!-- REL-TODO: the public source repository's URL, chosen at publish; link it here before this README is pushed. -->
+Magpad's source is published, under the GNU General Public License, version 3 or later, at
+[github.com/ao/magpad-app](https://github.com/ao/magpad-app).
 
 **Never create a repository named `homebrew-magpie` (or `magpie`) under `ao` again.** GitHub
 redirects the old name here only until a repository takes it, and every Magpie from before 0.5.0
