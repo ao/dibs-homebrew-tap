@@ -50,7 +50,7 @@ verify…"): open **System Settings → Privacy & Security** and press **Open An
 
 ## Already using Magpie?
 
-<!-- REL-TODO: check every line of this section on the scratch account (design §9 step 3, and step 3 of release.sh's printed publishing steps) before pushing: the update from 0.4.1, the tap's redirect and "Untrusted tap" message, the move to ataiva-hq, brew migrate, and the uninstall below. -->
+<!-- REL-TODO: check every line of this section on the scratch account (design §9 step 3, and step 3 of release.sh's printed publishing steps) before pushing: the update from 0.4.1, the tap's redirect and "Untrusted tap" message, the move to ataiva-hq, brew migrate, and the uninstall below. That includes an install moved from ataiva-magpie and never reinstalled: Homebrew uninstalls with the cask file it installed from (Homebrew 7.0.12-217, read only: cask/installer.rb:1019-1071), and a move rewrites only that file's token line (cask/migrator.rb:171-174), so its --zap may be 0.4.1's, removing ~/Library/Logs/Magpie and leaving com.ataiva.hq, com.ataiva.hq.plist and ~/Library/Logs/Ataiva HQ. -->
 
 Nothing to reinstall. Magpie updates itself to Ataiva HQ like any other update, and your history
 and settings come with it.
@@ -121,9 +121,12 @@ copy; **Settings › Storage** shows where it is.
 ## Uninstall
 
 Quit Ataiva HQ from its menu bar icon and move it to the Trash.
-`brew uninstall --zap --cask ataiva-hq` also removes your history and settings, from both folders
-above, and the logs. AI keys stay in the login keychain under `dev.magpie.app`; delete them in
-Keychain Access if you want them gone.
+`brew uninstall --zap --cask ataiva-hq` also removes your history and settings from both folders
+above, its login item, and its logs in `~/Library/Logs/Ataiva HQ`. It leaves Magpie's old logs in
+`~/Library/Logs/Magpie` alone, because Homebrew also lists an unrelated app, magpie, whose logs are
+`~/Library/Logs/magpie`: on a Mac's case-insensitive disk, the default, that is the same folder.
+Delete it yourself if you don't use that app. AI keys stay in the login keychain under
+`dev.magpie.app`; delete them in Keychain Access if you want them gone.
 
 ## Feedback
 
