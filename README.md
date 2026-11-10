@@ -47,7 +47,6 @@ the full name still works: `brew install --cask ataiva/hq/ataiva-hq`.
 **Disk image:** download `Ataiva-HQ.dmg` from the [latest release](https://github.com/ao/hq-releases/releases/latest)
 and drag Ataiva HQ to Applications. macOS will refuse to open it the first time ("Apple could not
 verify…"): open **System Settings → Privacy & Security** and press **Open Anyway**, once.
-<!-- REL-TODO: CITE-AT-R2: Ataiva-HQ.dmg must be the disk image's asset name in R2's scripts/lib/release-manifest.mjs (ASSETS.dmg; today 377fc95e:scripts/lib/release-manifest.mjs:43). -->
 
 ## Already using Magpie?
 
@@ -67,7 +66,6 @@ this tap tells Homebrew so.
 - `brew upgrade` leaves Ataiva HQ alone, as it left Magpie: it updates itself (below).
 
 **Going back to Magpie 0.4.1:** run the one command with `ATAIVA_HQ_VERSION=0.4.1`.
-<!-- REL-TODO: CITE-AT-R2: ATAIVA_HQ_VERSION must be the release-choosing variable R2's scripts/install.sh reads (today 377fc95e:scripts/install.sh:49, :64). -->
 
 ```sh
 curl -fsSL https://github.com/ao/hq-releases/releases/latest/download/install.sh | ATAIVA_HQ_VERSION=0.4.1 bash
@@ -135,4 +133,3 @@ include the build line from the footer or from **About**, in the footer of Ataiv
 example `build 00501 · 70b2895`), your macOS version, and whether your Mac is Apple silicon or
 Intel. The log is at `~/Library/Logs/Ataiva HQ/magpie.log`; it records what Ataiva HQ did, not
 what you copied.
-<!-- REL-TODO: CITE-AT-R2: the log folder must be R2's diagnostics.rs default_log_dir (today 377fc95e:src-tauri/src/diagnostics.rs:60-66), the file still magpie.log (:43). -->
