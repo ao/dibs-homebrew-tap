@@ -38,12 +38,14 @@
 # true` tells `brew upgrade` to leave it alone unless asked with --greedy. A greedy upgrade still
 # works: the new copy is signed by the same identity, so the Accessibility grant survives.
 #
-# The token is `ataiva-hq`, not `hq`, for the reason `ataiva-magpie` had its prefix beside the
-# catalogue's unrelated `magpie`: homebrew/core has an unrelated formula `hq`, which a bare
-# `brew install hq` would pick, and `brew audit --strict` rejects a cask token that is a core
-# formula's name. `ataiva-hq` was free as both a formula and a cask (checked 2026-11-06).
+# The token is `ataiva-hq`, not `hq`, for the same kind of reason `ataiva-magpie` had its prefix
+# beside the cask catalogue's unrelated `magpie`: here it is homebrew/core's unrelated formula
+# `hq`, which a bare `brew install hq` would pick, and `brew audit --strict` rejects a cask token
+# that is a core formula's name. `ataiva-hq` was free as both a formula and a cask (checked 2026-11-06).
 cask "ataiva-hq" do
-  # REL-TODO: CITE-AT-R2: re-copy from R2's packaging/homebrew/Casks/ataiva-hq.rb; diff must be the version/sha256 lines only
+  # REL-TODO: CITE-AT-R2: re-copy from R2's packaging/homebrew/Casks/ataiva-hq.rb. The diff must be
+  # the version/sha256 lines only, once R2's template carries this file's REL3 prose (the token
+  # paragraph, the no-shell sentence, "never a bare HQ") or that prose is re-checked against R2's.
   version "0.0.0" # <!-- REL-TODO: this line and the next come from release.sh's rendered ataiva-hq.rb -->
   sha256 "0000000000000000000000000000000000000000000000000000000000000000" # <!-- REL-TODO -->
 
