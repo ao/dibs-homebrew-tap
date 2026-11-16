@@ -1,22 +1,20 @@
 # frozen_string_literal: true
 
 # Homebrew cask for Dibs — one of the three install routes (docs/distribution.md).
-# REL-TODO: CITE-AT-R3: replace this file from R3's packaging/homebrew/Casks/dibs.rb once it
-# exists, then require the tap copy to differ only in version and sha256.
 #
 #   brew tap ataiva/dibs https://github.com/ao/dibs-homebrew-tap
-#   brew install --cask dibs
+#   brew trust --tap ataiva/dibs && brew install --cask dibs
 #
 # `scripts/release.sh` renders this file with the release's version and the SHA-256 of its
 # Dibs.zip (the source, in the app repository, carries `sha256 :no_check`, which the render
 # replaces), and the rendered copy is what is committed to Casks/dibs.rb in the tap repository,
 # ao/dibs-homebrew-tap, where the releases are also published. A user only ever installs that copy.
 #
-# The release asset and the bundle inside it are both named `Dibs`: `Dibs.zip` contains
-# `Dibs.app`, which is what `app` and the quarantine step below install and unquarantine.
+# The release zip and the bundle inside it share the product basename: `Dibs.zip` contains
+# `Dibs.app`. The `app` stanza and quarantine step below use that bundle name exactly.
 #
-# Dibs (formerly Magpie, until 0.5.0) had the cask `ataiva-magpie`, and before 2026-10-28
-# `magpie`. The tap is ao/homebrew-magpie renamed, not replaced, so an existing `ao/magpie` tap's
+# Before 0.5.0 the app's cask token was `ataiva-magpie`, and before 2026-10-28 it was `magpie`.
+# The tap is ao/homebrew-magpie renamed, not replaced, so an existing `ao/magpie` tap's
 # remote redirects here, and its cask_renames.json — {"magpie":"dibs","ataiva-magpie":"dibs"},
 # written from scripts/lib/release-manifest.mjs's CASK_RENAMES — sends both old tokens straight to
 # `dibs`. An install moves at a `brew update` (once the redirected tap is trusted again), at
@@ -43,8 +41,8 @@
 # tells `brew upgrade` to leave it alone unless asked with --greedy. A greedy upgrade still
 # works: the new copy is signed by the same identity, so the Accessibility grant survives.
 #
-# The token is `dibs`, matching the product name and Ataiva's Velo and Seek casks. It was free
-# as both a formula and a cask when the owner chose it on 2026-11-15.
+# The token is the product's lower-case name, matching Velo and Seek. `dibs` was free as both a
+# formula and a cask when checked on 2026-11-06.
 cask "dibs" do
   version "0.0.0" # <!-- REL-TODO: this line and the next come from release.sh's rendered dibs.rb -->
   sha256 "0000000000000000000000000000000000000000000000000000000000000000" # <!-- REL-TODO -->
@@ -81,6 +79,8 @@ cask "dibs" do
   # `brew uninstall` take another app's login item. The app removes 0.4.1's own at launch, once it
   # has read that the file is the one 0.4.1 wrote (src-tauri/src/rename.rs); a copy uninstalled
   # before it ever ran leaves that file pointing at an app that is gone (docs/distribution.md).
+  # Never a bare "HQ" label or path, here or in the zap below: another vendor ships a Mac app
+  # called HQ.
   uninstall launchctl: "com.ataiva.dibs",
             quit:      "dev.magpie.app"
 
