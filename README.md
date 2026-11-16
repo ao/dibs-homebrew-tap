@@ -4,7 +4,7 @@
 
 Call dibs on everything you copy, then reach your notes, apps and files from the same field.
 
-<!-- REL-TODO: CITE-AT-R3: Dibs names and identifiers below must be re-cited against R3's merged app tree before this README is published. -->
+<!-- REL: Re-cited against app `int-dibs@3258d330` on 2026-11-16. Dibs names and identifiers below match the final integrated tree. -->
 
 Clipboard history, notes and launcher for the keyboard, for macOS 13 (Ventura) or later, on Apple
 silicon and Intel.
