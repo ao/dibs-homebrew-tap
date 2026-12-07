@@ -52,19 +52,17 @@ verify…"): open **System Settings → Privacy & Security** and press **Open An
 
 ## Already using Magpie?
 
-<!-- REL-TODO: check every line of this section on the scratch account (design §9 step 3, and step 3 of release.sh's printed publishing steps) before pushing: the update from 0.4.1, the tap's redirect and "Untrusted tap" message, the move to dibs, brew migrate, and the uninstall below. That includes an install moved from ataiva-magpie and never reinstalled: Homebrew uninstalls with the cask file it installed from (Homebrew 7.0.12-217, read only: cask/installer.rb:1019-1071), and a move rewrites only that file's token line (cask/migrator.rb:171-174), so its plain uninstall may be 0.4.1's (app "Magpie.app", gone after the self-rename, so "/Applications/Dibs.app" may stay; launchctl "Magpie"), and its --zap 0.4.1's too, removing ~/Library/Logs/Magpie and leaving com.ataiva.dibs, com.ataiva.dibs.plist and ~/Library/Logs/Dibs (runbook 5.3's migrated-install uninstall check). -->
+<!-- REL-TODO: not yet run on a Mac with Homebrew, so not said here: whether Homebrew moves an ataiva-magpie install to dibs by itself or with brew migrate, and what brew uninstall removes for an install moved that way, which may follow the cask it was first installed from. Add each once it has been seen. -->
 
-Nothing to reinstall. Magpie updates itself to Dibs like any other update, and your history
+Nothing to reinstall. Magpie offers Dibs as its next update, like any other, and your history
 and settings come with it.
 
 If you installed it with Homebrew, keep your `ao/magpie` tap: it is this repository under its old
 name, and you don't need the new tap as well. The cask `ataiva-magpie` is now `dibs`, and
-this tap tells Homebrew so.
+this tap's `cask_renames.json` tells Homebrew so.
 
 - `brew update` follows the tap to its new address. If it then says `Untrusted tap: ao/magpie`,
   trust it again: `brew trust --tap ao/magpie`.
-- Homebrew moves your install to the name `dibs` by itself, at a `brew update` that brings
-  changes while the tap is trusted. `brew migrate --cask ataiva-magpie` does it straight away.
 - `brew upgrade` leaves Dibs alone, as it left Magpie: it updates itself (below).
 
 **Going back to Magpie 0.4.1:** run the one command with `DIBS_VERSION=0.4.1`.
@@ -75,7 +73,9 @@ curl -fsSL https://github.com/ao/dibs-homebrew-tap/releases/latest/download/inst
 
 Magpie 0.4.1 opens Magpie's old folder (see [Your data](#your-data)). Once Dibs has moved
 your history, that folder holds it as it was at the move, without what Dibs recorded after.
-With sync on, don't run Magpie 0.4.1 and Dibs on the same Mac: both would claim the same
+If Dibs ever used that folder itself (the move couldn't be made, or Dibs ran from the disk image
+before it was installed), it updated the history there to a format Magpie 0.4.1 can't read, and
+Magpie 0.4.1 says so when it opens, and what to do. With sync on, don't run Magpie 0.4.1 and Dibs on the same Mac: both would claim the same
 device.
 
 ## After installing
@@ -123,8 +123,9 @@ copy; **Settings › Storage** shows where it is.
 ## Uninstall
 
 Quit Dibs from its menu bar icon and move it to the Trash.
-`brew uninstall --zap --cask dibs` also removes your history and settings from both folders
-above, its login item, and its logs in `~/Library/Logs/Dibs`. It leaves Magpie's old logs in
+If Homebrew installed it as `dibs`, and not first as Magpie, `brew uninstall --zap --cask dibs`
+also removes your history and settings from both folders above, its login item, and its logs in
+`~/Library/Logs/Dibs`. It leaves Magpie's old logs in
 `~/Library/Logs/Magpie` alone, because Homebrew also lists an unrelated app, magpie, whose logs are
 `~/Library/Logs/magpie`: on a Mac's case-insensitive disk, the default, that is the same folder.
 Delete it yourself if you don't use that app. AI keys stay in the login keychain under
@@ -136,5 +137,5 @@ Dibs is an early release, and what gets built next depends on what you say.
 [Open an issue](https://github.com/ao/dibs-homebrew-tap/issues), or email info@ataiva.com. It helps to
 include the build line from the footer or from **About**, in the footer of Dibs's window (for
 example `build 00501 · 70b2895`), your macOS version, and whether your Mac is Apple silicon or
-Intel. The log is at `~/Library/Logs/Dibs/magpie.log`; it records what Dibs did, not
+Intel. The log is at `~/Library/Logs/Dibs/dibs.log`; it records what Dibs did, not
 what you copied.
