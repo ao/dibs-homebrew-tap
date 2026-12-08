@@ -11,7 +11,6 @@ silicon and Intel.
 
 **Website: [ataiva.com/products/dibs](https://ataiva.com/products/dibs/)** — screenshots, what it
 does, and how to install it.
-<!-- REL-TODO: both ataiva.com links in this README point at the site's /products/dibs/ pages (REL-1); they must be live before this README is pushed. -->
 
 This repository, `ao/dibs-homebrew-tap`, is where Dibs's releases are published, and it is also its
 Homebrew tap. It was `ao/homebrew-magpie`, renamed rather than replaced, so links to the old name
