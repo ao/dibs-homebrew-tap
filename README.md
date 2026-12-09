@@ -1,7 +1,5 @@
 # Dibs
 
-*Magpie is now Dibs.*
-
 Call dibs on everything you copy, then reach your notes, apps and files from the same field.
 
 <!-- REL: Re-cited against app `int-dibs@3258d330` on 2026-11-16. Dibs names and identifiers below match the final integrated tree. -->
@@ -13,13 +11,8 @@ silicon and Intel.
 does, and how to install it.
 
 This repository, `ao/dibs-homebrew-tap`, is where Dibs's releases are published, and it is also its
-Homebrew tap. It was `ao/homebrew-magpie`, renamed rather than replaced, so links to the old name
-still lead here. Dibs's source is published, under the GNU General Public License, version 3
+Homebrew tap. Dibs's source is published, under the GNU General Public License, version 3
 or later, at [github.com/ao/dibs-app](https://github.com/ao/dibs-app).
-
-**Never create a repository named `homebrew-magpie` (or `magpie`) under `ao` again.** GitHub
-redirects the old name here only until a repository takes it, and every Magpie from before 0.5.0
-looks for its updates under that name.
 
 ## Install
 
@@ -33,7 +26,7 @@ curl -fsSL https://github.com/ao/dibs-homebrew-tap/releases/latest/download/inst
 
 It checks the download's checksum and Dibs's signature before it touches anything, installs
 to `/Applications` (or `~/Applications` if that isn't writable), never uses `sudo`, and moves an
-older copy, Magpie included, to the Trash rather than deleting it.
+older copy to the Trash rather than deleting it.
 
 **Homebrew:**
 
@@ -48,34 +41,6 @@ against the cask before it installs anything.
 **Disk image:** download `Dibs.dmg` from the [latest release](https://github.com/ao/dibs-homebrew-tap/releases/latest)
 and drag Dibs to Applications. macOS will refuse to open it the first time ("Apple could not
 verify…"): open **System Settings → Privacy & Security** and press **Open Anyway**, once.
-
-## Already using Magpie?
-
-<!-- REL-TODO: not yet run on a Mac with Homebrew, so not said here: whether Homebrew moves an ataiva-magpie install to dibs by itself or with brew migrate, and what brew uninstall removes for an install moved that way, which may follow the cask it was first installed from. Add each once it has been seen. -->
-
-Nothing to reinstall. Magpie offers Dibs as its next update, like any other, and your history
-and settings come with it.
-
-If you installed it with Homebrew, keep your `ao/magpie` tap: it is this repository under its old
-name, and you don't need the new tap as well. The cask `ataiva-magpie` is now `dibs`, and
-this tap's `cask_renames.json` tells Homebrew so.
-
-- `brew update` follows the tap to its new address. If it then says `Untrusted tap: ao/magpie`,
-  trust it again: `brew trust --tap ao/magpie`.
-- `brew upgrade` leaves Dibs alone, as it left Magpie: it updates itself (below).
-
-**Going back to Magpie 0.4.1:** run the one command with `DIBS_VERSION=0.4.1`.
-
-```sh
-curl -fsSL https://github.com/ao/dibs-homebrew-tap/releases/latest/download/install.sh | DIBS_VERSION=0.4.1 bash
-```
-
-Magpie 0.4.1 opens Magpie's old folder (see [Your data](#your-data)). Once Dibs has moved
-your history, that folder holds it as it was at the move, without what Dibs recorded after.
-If Dibs ever used that folder itself (the move couldn't be made, or Dibs ran from the disk image
-before it was installed), it updated the history there to a format Magpie 0.4.1 can't read, and
-Magpie 0.4.1 says so when it opens, and what to do. With sync on, don't run Magpie 0.4.1 and Dibs on the same Mac: both would claim the same
-device.
 
 ## After installing
 
@@ -109,26 +74,15 @@ connects to the internet only for the calls that page lists, each with the switc
 it; Settings › Privacy says the same.
 
 Dibs keeps your history in `~/Library/Application Support/com.ataiva.dibs`, readable only by
-your user account.
-
-Magpie kept it in `~/Library/Application Support/dev.magpie.app`. Dibs copies it from there
-when it starts with no other copy running, and keeps the old folder as it was, as a backup: the
-move never writes to it. If the move can't be made (the disk isn't APFS, there isn't room, a check
-of the copy fails, the old folder is or holds a symbolic link, or Dibs is running from the
-disk image), it goes on using the old folder, writing to it as Magpie did, and tries again at its
-next launch. Once the history has moved, nothing you delete or erase in Dibs reaches the old
-copy; **Settings › Storage** shows where it is.
+your user account. **Settings › Storage** shows where it is.
 
 ## Uninstall
 
 Quit Dibs from its menu bar icon and move it to the Trash.
-If Homebrew installed it as `dibs`, and not first as Magpie, `brew uninstall --zap --cask dibs`
-also removes your history and settings from both folders above, its login item, and its logs in
-`~/Library/Logs/Dibs`. It leaves Magpie's old logs in
-`~/Library/Logs/Magpie` alone, because Homebrew also lists an unrelated app, magpie, whose logs are
-`~/Library/Logs/magpie`: on a Mac's case-insensitive disk, the default, that is the same folder.
-Delete it yourself if you don't use that app. AI keys stay in the login keychain under
-`dev.magpie.app`; delete them in Keychain Access if you want them gone.
+If Homebrew installed it, `brew uninstall --zap --cask dibs` also removes your history and
+settings, its login item, and its logs in `~/Library/Logs/Dibs`. AI keys stay in the login
+keychain under `com.ataiva.dibs` (the sync key under `com.ataiva.dibs.sync`); delete them in
+Keychain Access if you want them gone.
 
 ## Feedback
 

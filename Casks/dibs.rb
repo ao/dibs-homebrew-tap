@@ -13,14 +13,6 @@
 # The release zip and the bundle inside it share the product basename: `Dibs.zip` contains
 # `Dibs.app`. The `app` stanza and quarantine step below use that bundle name exactly.
 #
-# Before 0.5.0 the app's cask token was `ataiva-magpie`, and before 2026-10-28 it was `magpie`.
-# The tap is ao/homebrew-magpie renamed, not replaced, so an existing `ao/magpie` tap's
-# remote redirects here, and its cask_renames.json — {"magpie":"dibs","ataiva-magpie":"dibs"},
-# written from scripts/lib/release-manifest.mjs's CASK_RENAMES — sends both old tokens straight to
-# `dibs`. An install moves at a `brew update` (once the redirected tap is trusted again), at
-# an install or uninstall, or with `brew migrate --cask`; `brew upgrade` skips an auto_updates cask
-# like this one.
-#
 # ── Quarantine, and why this cask removes it ─────────────────────────────────────────────────
 # Homebrew marks every cask download with com.apple.quarantine — unconditionally: in the
 # Homebrew this was written against (7.0.9), `Cask::Download#fetch` quarantines the download
@@ -44,8 +36,8 @@
 # The token is the product's lower-case name, matching Velo and Seek. `dibs` was free as both a
 # formula and a cask when checked on 2026-11-06.
 cask "dibs" do
-  version "0.5.0"
-  sha256 "60ce8a60010303e4171178c65d9d64932ff3d10fdf7522f04b39118de8055936"
+  version "0.0.0"
+  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
 
   url "https://github.com/ao/dibs-homebrew-tap/releases/download/v#{version}/Dibs.zip"
   name "Dibs"
@@ -72,22 +64,21 @@ cask "dibs" do
   # One label. "Launch at login" writes a LaunchAgent with the fixed label com.ataiva.dibs
   # (src-tauri/src/login_item.rs's LABEL), not one that follows the product name, so it has no
   # space in it, no other vendor's agent is called that, and a later rename cannot orphan it.
-  # Not the label it wrote before 0.5.0 (formerly Magpie): that was the product name, a word, and
+  # Not the label it wrote before 0.5.0: that was the product name of then, a word, and
   # the label and file name the same plugin gives any app called that. Homebrew unloads a label
   # and deletes the plist of that name from every LaunchAgents and LaunchDaemons folder, on a
   # volume that is case-insensitive by default, so naming it here would have a plain
-  # `brew uninstall` take another app's login item. The app removes 0.4.1's own at launch, once it
-  # has read that the file is the one 0.4.1 wrote (src-tauri/src/rename.rs); a copy uninstalled
-  # before it ever ran leaves that file pointing at an app that is gone (docs/distribution.md).
+  # `brew uninstall` take another app's login item. 0.4.1's own, where a copy of it left one, is
+  # the user's to delete (docs/distribution.md).
   # Never a bare "HQ" label or path, here or in the zap below: another vendor ships a Mac app
   # called HQ.
   uninstall launchctl: "com.ataiva.dibs",
             quit:      "dev.magpie.app"
 
   # Everything Dibs keeps outside the app. The first line is the clipboard history itself
-  # (magpie.db, its blobs, settings.json, window state: src-tauri/src/data_dir.rs), and the next
-  # the folder a move of it is made in; the third is where it was kept before 0.5.0, which the
-  # move copies from and never touches, so it is still there. The bundle id is still
+  # (dibs.db, its blobs, settings.json, window state: src-tauri/src/data_dir.rs), and the next
+  # the folder 0.5.0 moved it through; the third is where it was kept before 0.5.0, which Dibs
+  # does not read. The bundle id is still
   # dev.magpie.app — it keys the Keychain items and every macOS permission, so the rename kept
   # it — and so are the caches and the rest below. "~/Library/Logs/Dibs" is its log
   # (src-tauri/src/diagnostics.rs); the rest is what macOS and the web view keep on its behalf,
@@ -96,14 +87,14 @@ cask "dibs" do
   # product name before 0.5.0 (formerly Magpie), which another app may have: Homebrew's own
   # catalogue has an unrelated `magpie` whose logs are ~/Library/Logs/magpie, and on a
   # case-insensitive volume that is the very folder 0.4.1 logged to, so zapping that would trash
-  # the other app's logs with it. 0.4.1's log folder is left for the user to delete, and its login
-  # item is the app's to remove (above; docs/distribution.md says where both are). The copy an
+  # the other app's logs with it. 0.4.1's log folder and its login item are left for the user to
+  # delete (above; docs/distribution.md says where both are). The copy an
   # update moves aside is kept under the first path (previous-version.noindex/, so this zap
   # removes it), or under $TMPDIR when that is another volume, and Dibs deletes it itself
   # (docs/distribution.md). `zap` is the "remove everything" verb, and a plain `brew uninstall`
   # leaves all of it in place. AI keys are in the login keychain under the service
-  # "dev.magpie.app" and are not removed by any cask — delete them in Keychain Access if you want
-  # them gone.
+  # "com.ataiva.dibs" (the sync key under "com.ataiva.dibs.sync") and are not removed by any cask —
+  # delete them in Keychain Access if you want them gone.
   zap trash: [
     "~/Library/Application Support/com.ataiva.dibs",
     "~/Library/Application Support/com.ataiva.dibs.incoming",
