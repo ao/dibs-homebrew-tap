@@ -2,8 +2,6 @@
 
 Call dibs on everything you copy, then reach your notes, apps and files from the same field.
 
-<!-- REL: Re-cited against app `int-dibs@3258d330` on 2026-11-16. Dibs names and identifiers below match the final integrated tree. -->
-
 Clipboard history, notes and launcher for the keyboard, for macOS 13 (Ventura) or later, on Apple
 silicon and Intel.
 
@@ -34,6 +32,8 @@ older copy to the Trash rather than deleting it.
 brew tap ataiva/dibs https://github.com/ao/dibs-homebrew-tap
 brew install --cask dibs
 ```
+
+If Homebrew says the tap isn't trusted, run `brew trust --tap ataiva/dibs` first, then the two lines again.
 
 These are the same two lines used by Velo and Seek. Homebrew checks the download's SHA-256
 against the cask before it installs anything.
