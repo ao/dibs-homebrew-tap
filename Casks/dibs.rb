@@ -72,44 +72,41 @@ cask "dibs" do
   # the user's to delete (docs/distribution.md).
   # Never a bare "HQ" label or path, here or in the zap below: another vendor ships a Mac app
   # called HQ.
+  # `quit:` is the bundle id, which `brew uninstall` asks the running copy to quit by before it
+  # removes the app.
   uninstall launchctl: "com.ataiva.dibs",
-            quit:      "dev.magpie.app"
+            quit:      "com.ataiva.dibs"
 
-  # Everything Dibs keeps outside the app. The first line is the clipboard history itself
-  # (dibs.db, its blobs, settings.json, window state: src-tauri/src/data_dir.rs), and the next
-  # the folder 0.5.0 moved it through; the third is where it was kept before 0.5.0, which Dibs
-  # does not read. The bundle id is still
-  # dev.magpie.app — it keys the Keychain items and every macOS permission, so the rename kept
-  # it — and so are the caches and the rest below. "~/Library/Logs/Dibs" is its log
-  # (src-tauri/src/diagnostics.rs); the rest is what macOS and the web view keep on its behalf,
-  # and the LaunchAgent "Launch at login" writes. Every entry is named by the bundle id, the
-  # com.ataiva.dibs label or "Dibs", none of which another app uses. Nothing is named by the
-  # product name before 0.5.0 (formerly Magpie), which another app may have: Homebrew's own
-  # catalogue has an unrelated `magpie` whose logs are ~/Library/Logs/magpie, and on a
-  # case-insensitive volume that is the very folder 0.4.1 logged to, so zapping that would trash
-  # the other app's logs with it. 0.4.1's log folder and its login item are left for the user to
-  # delete (above; docs/distribution.md says where both are). The copy an
-  # update moves aside is kept under the first path (previous-version.noindex/, so this zap
-  # removes it), or under $TMPDIR when that is another volume, and Dibs deletes it itself
-  # (docs/distribution.md). `zap` is the "remove everything" verb, and a plain `brew uninstall`
-  # leaves all of it in place. AI keys are in the login keychain under the service
-  # "com.ataiva.dibs" (the sync key under "com.ataiva.dibs.sync") and are not removed by any cask —
-  # delete them in Keychain Access if you want them gone.
+  # Everything Dibs keeps outside the app, every entry named by the bundle id, com.ataiva.dibs —
+  # also the login item's label — or by "Dibs", none of which another app uses. The first line is
+  # the clipboard history itself (dibs.db, its blobs, settings.json, window state:
+  # src-tauri/src/data_dir.rs); "~/Library/Logs/Dibs" is its log (src-tauri/src/diagnostics.rs);
+  # the rest is what macOS and the web view keep on its behalf, and the LaunchAgent "Launch at
+  # login" writes. Nothing is named by a product name before Dibs: Homebrew's own catalogue has
+  # an unrelated app by that name, whose logs, on a volume that is case-insensitive by default,
+  # are the very folder 0.4.1 logged to, so zapping that would trash the other app's logs with it;
+  # 0.4.1's log folder is the user's to delete. Nor by the bundle id before 0.5.1: what a 0.5.0 or
+  # earlier copy left under it, a history from before 0.5.0 included, stays where it was, unread,
+  # for the user to delete (docs/distribution.md). The copy an update moves aside is kept under
+  # the first path (previous-version.noindex/, so this zap removes it), or under $TMPDIR when that
+  # is another volume, and Dibs deletes it itself (docs/distribution.md). `zap` is the "remove
+  # everything" verb, and a plain `brew uninstall` leaves all of it in place. AI keys are in the
+  # login keychain under the service "com.ataiva.dibs" (the sync key under
+  # "com.ataiva.dibs.sync") and are not removed by any cask — delete them in Keychain Access if
+  # you want them gone.
   zap trash: [
     "~/Library/Application Support/com.ataiva.dibs",
-    "~/Library/Application Support/com.ataiva.dibs.incoming",
-    "~/Library/Application Support/dev.magpie.app",
-    "~/Library/Caches/dev.magpie.app",
-    "~/Library/HTTPStorages/dev.magpie.app",
+    "~/Library/Caches/com.ataiva.dibs",
+    "~/Library/HTTPStorages/com.ataiva.dibs",
     "~/Library/LaunchAgents/com.ataiva.dibs.plist",
     "~/Library/Logs/Dibs",
-    "~/Library/Preferences/dev.magpie.app.plist",
-    "~/Library/Saved Application State/dev.magpie.app.savedState",
-    "~/Library/WebKit/dev.magpie.app",
+    "~/Library/Preferences/com.ataiva.dibs.plist",
+    "~/Library/Saved Application State/com.ataiva.dibs.savedState",
+    "~/Library/WebKit/com.ataiva.dibs",
   ]
 
   caveats <<~EOS
-    Dibs (formerly Magpie) is signed with its own certificate ("Magpie Signing"), not an
+    Dibs is signed with its own certificate ("Dibs Signing"), not an
     Apple Developer ID, and it is not notarised. Gatekeeper would refuse to
     open it with the quarantine flag Homebrew sets on downloads, so this cask removes that flag
     from Dibs.app after Homebrew has checked the download's SHA-256.
