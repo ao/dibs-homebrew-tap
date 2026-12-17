@@ -10,7 +10,7 @@ does, and how to install it.
 
 This repository, `ao/dibs-homebrew-tap`, is where Dibs's releases are published, and it is also its
 Homebrew tap. Dibs's source is published, under the GNU General Public License, version 3
-or later, at [github.com/ao/dibs-app](https://github.com/ao/dibs-app).
+or later, at [github.com/ao/dibs](https://github.com/ao/dibs).
 
 ## Install
 
