@@ -5,8 +5,8 @@ Call dibs on everything you copy, then reach your notes, apps and files from the
 Clipboard history, notes and launcher for the keyboard, for macOS 13 (Ventura) or later, on Apple
 silicon and Intel.
 
-**Website: [ataiva.com/products/dibs](https://ataiva.com/products/dibs/)** — screenshots, what it
-does, and how to install it.
+**Website: [ataiva.com/products/dibs](https://ataiva.com/products/dibs/)**, for screenshots, what
+it does, and how to install it.
 
 This repository, `ao/dibs-homebrew-tap`, is where Dibs's releases are published, and it is also its
 Homebrew tap. Dibs's source is published, under the GNU General Public License, version 3
