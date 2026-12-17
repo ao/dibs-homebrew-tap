@@ -37,9 +37,7 @@
 # formula and a cask when checked on 2026-11-06.
 cask "dibs" do
   version "0.5.3"
-  # REL-TODO: a placeholder until 0.5.3's Dibs.zip exists. The app's handover.sh fill replaces this whole file with
-  # release.sh's rendered cask (which has no such line), and publish.sh refuses to run while it is here.
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "f48e45e66ebc02ba0279f28a345e013107f9b023567d28fb75cb8d499f18b986"
 
   url "https://github.com/ao/dibs-homebrew-tap/releases/download/v#{version}/Dibs.zip"
   name "Dibs"
