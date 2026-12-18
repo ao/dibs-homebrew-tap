@@ -36,8 +36,8 @@
 # The token is the product's lower-case name, matching Velo and Seek. `dibs` was free as both a
 # formula and a cask when checked on 2026-11-06.
 cask "dibs" do
-  version "0.5.3"
-  sha256 "f48e45e66ebc02ba0279f28a345e013107f9b023567d28fb75cb8d499f18b986"
+  version "0.5.4"
+  sha256 "0000000000000000000000000000000000000000000000000000000000000000" # REL-TODO: handover.sh fill writes the rendered cask, with Dibs.zip's SHA-256
 
   url "https://github.com/ao/dibs-homebrew-tap/releases/download/v#{version}/Dibs.zip"
   name "Dibs"
