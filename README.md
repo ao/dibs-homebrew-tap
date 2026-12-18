@@ -8,7 +8,7 @@ silicon and Intel.
 **Website: [ataiva.com/products/dibs](https://ataiva.com/products/dibs/)**, for screenshots, what
 it does, and how to install it.
 
-This repository, `ao/dibs-homebrew-tap`, is where Dibs's releases are published, and it is also its
+This repository, `ao/homebrew-dibs`, is where Dibs's releases are published, and it is also its
 Homebrew tap. Dibs's source is published, under the GNU General Public License, version 3
 or later, at [github.com/ao/dibs](https://github.com/ao/dibs).
 
@@ -16,29 +16,28 @@ or later, at [github.com/ao/dibs](https://github.com/ao/dibs).
 
 Pick one.
 
-**One command (recommended):**
+**Homebrew:**
 
 ```sh
-curl -fsSL https://github.com/ao/dibs-homebrew-tap/releases/latest/download/install.sh | bash
+brew tap ao/dibs
+brew trust --tap ao/dibs
+brew install --cask dibs
+```
+
+Once the tap is added, `brew install --cask dibs` and `brew upgrade` are all you need. Homebrew
+checks the download's SHA-256 against the cask before it installs anything.
+
+**One command:**
+
+```sh
+curl -fsSL https://github.com/ao/homebrew-dibs/releases/latest/download/install.sh | bash
 ```
 
 It checks the download's checksum and Dibs's signature before it touches anything, installs
 to `/Applications` (or `~/Applications` if that isn't writable), never uses `sudo`, and moves an
 older copy to the Trash rather than deleting it.
 
-**Homebrew:**
-
-```sh
-brew tap ataiva/dibs https://github.com/ao/dibs-homebrew-tap
-brew install --cask dibs
-```
-
-If Homebrew says the tap isn't trusted, run `brew trust --tap ataiva/dibs` first, then the two lines again.
-
-These are the same two lines used by Velo and Seek. Homebrew checks the download's SHA-256
-against the cask before it installs anything.
-
-**Disk image:** download `Dibs.dmg` from the [latest release](https://github.com/ao/dibs-homebrew-tap/releases/latest)
+**Disk image:** download `Dibs.dmg` from the [latest release](https://github.com/ao/homebrew-dibs/releases/latest)
 and drag Dibs to Applications. macOS will refuse to open it the first time ("Apple could not
 verify…"): open **System Settings → Privacy & Security** and press **Open Anyway**, once.
 
@@ -87,7 +86,7 @@ Keychain Access if you want them gone.
 ## Feedback
 
 Dibs is an early release, and what gets built next depends on what you say.
-[Open an issue](https://github.com/ao/dibs-homebrew-tap/issues), or email info@ataiva.com. It helps to
+[Open an issue](https://github.com/ao/homebrew-dibs/issues), or email info@ataiva.com. It helps to
 include the build line from the footer or from **About**, in the footer of Dibs's window (for
 example `build 00501 · 70b2895`), your macOS version, and whether your Mac is Apple silicon or
 Intel. The log is at `~/Library/Logs/Dibs/dibs.log`; it records what Dibs did, not
